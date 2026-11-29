@@ -140,6 +140,43 @@ test("troca de desafio carrega novo cenário", async ({ page }) => {
   await expect(page.locator("#board-size")).toHaveText("5 × 7");
 });
 
+test("editor exibe números de linha e acompanha o conteúdo", async ({ page }) => {
+  await signIn(page);
+
+  await page
+    .locator('.challenge-card__button[data-challenge-id="introducao-01"]')
+    .click();
+
+  const lineNumbers = page.locator("#line-numbers");
+  const initialNumbers = await lineNumbers.textContent();
+
+  expect(initialNumbers).toBe("1\n2\n3\n4\n5\n6\n7\n8\n9");
+
+  await page.locator("#code-editor").fill("inicio\n    andar()\nfim");
+
+  expect(await lineNumbers.textContent()).toBe("1\n2\n3");
+
+  const longProgram = [
+    "inicio",
+    ...Array.from({ length: 30 }, () => "    frente()"),
+    "fim"
+  ].join("\n");
+
+  await page.locator("#code-editor").fill(longProgram);
+
+  const scrollTop = await page.locator("#code-editor").evaluate((editor) => {
+    editor.scrollTop = 120;
+    editor.dispatchEvent(new Event("scroll"));
+    return editor.scrollTop;
+  });
+
+  await expect
+    .poll(() =>
+      page.locator("#line-numbers").evaluate((gutter) => gutter.scrollTop)
+    )
+    .toBe(scrollTop);
+});
+
 test("sair retorna à tela de login", async ({ page }) => {
   await signIn(page);
 

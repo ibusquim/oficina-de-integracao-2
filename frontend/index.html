@@ -239,17 +239,26 @@
                     </span>
                   </div>
 
-                  <textarea
-                    id="code-editor"
-                    class="code-editor"
-                    rows="13"
-                    spellcheck="false"
-                    autocomplete="off"
-                    autocapitalize="off"
-                    autocorrect="off"
-                    aria-describedby="editor-help"
-                    aria-label="Código do programa em Portugol">
-                  </textarea>
+                  <div class="editor-body">
+                    <div
+                      id="line-numbers"
+                      class="line-numbers"
+                      aria-hidden="true">
+                    </div>
+
+                    <textarea
+                      id="code-editor"
+                      class="code-editor"
+                      rows="13"
+                      wrap="off"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      autocorrect="off"
+                      aria-describedby="editor-help"
+                      aria-label="Código do programa em Portugol">
+                    </textarea>
+                  </div>
                 </div>
 
                 <p id="editor-help" class="field-help">
