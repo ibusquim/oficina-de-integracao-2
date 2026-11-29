@@ -7,13 +7,13 @@ const COMMAND_LABELS = {
   ESQUERDA: "esquerda()"
 };
 
+const ANIMATION_DELAY_MS = 180;
+
 function getElement(id) {
   const element = document.getElementById(id);
 
   if (!element) {
-    throw new Error(
-      `Elemento obrigatório não encontrado: #${id}`
-    );
+    throw new Error(`Elemento obrigatório não encontrado: #${id}`);
   }
 
   return element;
@@ -38,10 +38,7 @@ function formatError(error, fallbackMessage) {
   return message;
 }
 
-export function initializeController({
-  challenge,
-  services = null
-}) {
+export function initializeController({ services, onCompleted = () => {} }) {
   const elements = {
     title: getElement("challenge-title"),
     description: getElement("challenge-description"),
@@ -56,14 +53,13 @@ export function initializeController({
     executionLog: getElement("execution-log")
   };
 
-  let currentPosition = { ...challenge.start };
+  let currentChallenge = null;
+  let currentPosition = null;
   let activeRunId = 0;
   let isRunning = false;
 
   function setStatus(type, label) {
-    elements.status.className =
-      `status-pill status-pill--${type}`;
-
+    elements.status.className = `status-pill status-pill--${type}`;
     elements.status.textContent = label;
   }
 
@@ -87,13 +83,8 @@ export function initializeController({
     const entry = document.createElement("li");
     entry.className = "execution-log__entry";
 
-    const command =
-      COMMAND_LABELS[step.command] ?? String(step.command);
-
-    const line =
-      Number.isInteger(step.line)
-        ? `Linha ${step.line}: `
-        : "";
+    const command = COMMAND_LABELS[step.command] ?? String(step.command);
+    const line = Number.isInteger(step.line) ? `Linha ${step.line}: ` : "";
 
     entry.textContent =
       `${line}${command} → (${step.to.x}, ${step.to.y})`;
@@ -106,6 +97,7 @@ export function initializeController({
 
     elements.runButton.disabled = busy;
     elements.editor.disabled = busy;
+    elements.resetButton.disabled = busy;
 
     elements.runButton.textContent = busy
       ? "Executando..."
@@ -113,17 +105,17 @@ export function initializeController({
   }
 
   function drawBoard() {
-    renderBoard(
-      elements.board,
-      challenge,
-      currentPosition
-    );
+    if (!currentChallenge || !currentPosition) {
+      return;
+    }
+
+    renderBoard(elements.board, currentChallenge, currentPosition);
   }
 
   function renderCommands() {
     elements.commandList.replaceChildren();
 
-    for (const command of challenge.commands) {
+    for (const command of currentChallenge?.commands ?? []) {
       const item = document.createElement("div");
       item.className = "command-item";
 
@@ -141,10 +133,13 @@ export function initializeController({
   }
 
   function resetScenario() {
-    // Invalida uma execução anterior, caso ainda esteja aguardando.
     activeRunId += 1;
 
-    currentPosition = { ...challenge.start };
+    if (!currentChallenge) {
+      return;
+    }
+
+    currentPosition = { ...currentChallenge.start };
 
     setBusy(false);
     drawBoard();
@@ -154,10 +149,11 @@ export function initializeController({
   }
 
   async function runProgram() {
-    if (isRunning) {
+    if (isRunning || !currentChallenge) {
       return;
     }
 
+    const challenge = currentChallenge;
     const runId = ++activeRunId;
 
     clearMessage();
@@ -172,13 +168,10 @@ export function initializeController({
       typeof services.executeProgram !== "function"
     ) {
       setStatus("pending", "Núcleo pendente");
-
       showMessage(
         "info",
-        "A interface está pronta. A execução será habilitada " +
-          "quando o interpretador e o motor do Igor forem integrados."
+        "O interpretador e o motor ainda não estão disponíveis."
       );
-
       return;
     }
 
@@ -186,10 +179,7 @@ export function initializeController({
     setStatus("running", "Validando");
 
     try {
-      // 1. Analisa o código escrito no editor.
-      const parsed = services.parseProgram(
-        elements.editor.value
-      );
+      const parsed = services.parseProgram(elements.editor.value);
 
       if (!parsed || parsed.ok !== true) {
         const errors = Array.isArray(parsed?.errors)
@@ -198,14 +188,9 @@ export function initializeController({
             ? [parsed.error]
             : [];
 
-        const firstError = errors[0] ?? null;
-
         showMessage(
           "error",
-          formatError(
-            firstError,
-            "O programa contém um erro de sintaxe."
-          )
+          formatError(errors[0] ?? null, "O programa contém um erro de sintaxe.")
         );
 
         setStatus("error", "Erro no código");
@@ -213,30 +198,20 @@ export function initializeController({
       }
 
       if (!Array.isArray(parsed.instructions)) {
-        throw new Error(
-          "O interpretador retornou instruções em formato inválido."
-        );
+        throw new Error("O interpretador retornou instruções em formato inválido.");
       }
 
-      // 2. Executa a sequência no motor, sem manipular o HTML.
-      const outcome = services.executeProgram(
-        parsed.instructions,
-        challenge
-      );
+      const outcome = services.executeProgram(parsed.instructions, challenge);
 
       if (!outcome || !Array.isArray(outcome.steps)) {
-        throw new Error(
-          "O motor não retornou a sequência de passos esperada."
-        );
+        throw new Error("O motor não retornou a sequência de passos esperada.");
       }
 
       setStatus("running", "Executando");
 
-      // 3. Apresenta, uma a uma, as etapas válidas da execução.
       for (const step of outcome.steps) {
-        await wait(250);
+        await wait(ANIMATION_DELAY_MS);
 
-        // Uma reinicialização invalida a execução anterior.
         if (runId !== activeRunId) {
           return;
         }
@@ -246,15 +221,10 @@ export function initializeController({
           !Number.isInteger(step.to.x) ||
           !Number.isInteger(step.to.y)
         ) {
-          throw new Error(
-            "O motor retornou uma posição inválida."
-          );
+          throw new Error("O motor retornou uma posição inválida.");
         }
 
-        currentPosition = {
-          x: step.to.x,
-          y: step.to.y
-        };
+        currentPosition = { x: step.to.x, y: step.to.y };
 
         drawBoard();
         addLogEntry(step);
@@ -273,7 +243,6 @@ export function initializeController({
         drawBoard();
       }
 
-      // 4. Apresenta o resultado da execução.
       if (outcome.error) {
         showMessage(
           "error",
@@ -284,22 +253,27 @@ export function initializeController({
         );
 
         setStatus("error", "Execução interrompida");
-      } else if (outcome.completed) {
+        return;
+      }
+
+      if (outcome.completed) {
         showMessage(
           "success",
           "Parabéns! Você alcançou o objetivo do desafio."
         );
 
         setStatus("success", "Desafio concluído");
-      } else {
-        showMessage(
-          "info",
-          "Programa executado, mas o objetivo não foi alcançado. " +
-            "Revise os comandos e tente novamente."
-        );
-
-        setStatus("ready", "Não concluído");
+        await onCompleted({ challenge, outcome });
+        return;
       }
+
+      showMessage(
+        "info",
+        "Programa executado, mas o objetivo não foi alcançado. " +
+          "Revise os comandos e tente novamente."
+      );
+
+      setStatus("ready", "Não concluído");
     } catch (error) {
       if (runId !== activeRunId) {
         return;
@@ -321,30 +295,32 @@ export function initializeController({
     }
   }
 
-  // Dados do desafio e conteúdo inicial do editor.
-  elements.title.textContent = challenge.title;
-  elements.description.textContent = challenge.description;
+  function loadChallenge(challenge) {
+    activeRunId += 1;
 
-  elements.boardSize.textContent =
-    `${challenge.width} × ${challenge.height}`;
+    currentChallenge = challenge;
+    currentPosition = { ...challenge.start };
 
-  elements.editor.value = challenge.initialCode;
+    elements.title.textContent = challenge.title;
+    elements.description.textContent = challenge.description;
+    elements.boardSize.textContent = `${challenge.width} × ${challenge.height}`;
+    elements.editor.value = challenge.initialCode;
 
-  renderCommands();
-  drawBoard();
+    setBusy(false);
+    renderCommands();
+    drawBoard();
+    clearMessage();
+    clearExecutionLog();
+    setStatus("ready", "Pronto");
+  }
 
-  // Eventos da interface.
   elements.runButton.addEventListener("click", () => {
     void runProgram();
   });
 
-  elements.resetButton.addEventListener(
-    "click",
-    resetScenario
-  );
+  elements.resetButton.addEventListener("click", resetScenario);
 
   elements.editor.addEventListener("keydown", (event) => {
-    // Ctrl+Enter no Windows/Linux e Cmd+Enter no macOS.
     if (
       event.key === "Enter" &&
       (event.ctrlKey || event.metaKey)
@@ -354,23 +330,15 @@ export function initializeController({
       return;
     }
 
-    // Permite inserir quatro espaços ao pressionar Tab.
     if (event.key === "Tab" && !event.shiftKey) {
       event.preventDefault();
 
       const start = elements.editor.selectionStart;
       const end = elements.editor.selectionEnd;
 
-      elements.editor.setRangeText(
-        "    ",
-        start,
-        end,
-        "end"
-      );
+      elements.editor.setRangeText("    ", start, end, "end");
     }
   });
 
-  setStatus("ready", "Pronto");
-  clearMessage();
-  clearExecutionLog();
+  return { loadChallenge, resetScenario };
 }
