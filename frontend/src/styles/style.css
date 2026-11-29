@@ -730,3 +730,272 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============ Sprint 2 — autenticação ============ */
+
+.auth-gate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62vh;
+  padding: 24px 0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 32px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 74, 0.08);
+  box-shadow: 0 24px 60px rgba(15, 42, 74, 0.12);
+  text-align: center;
+}
+
+.auth-card__title {
+  margin: 8px 0 12px;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+  color: #0f2a4a;
+}
+
+.auth-card__description {
+  margin: 0 0 24px;
+  color: #52627a;
+  line-height: 1.6;
+}
+
+.auth-card__form {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.auth-card__hint {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: #7b8798;
+}
+
+.auth-card__error {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fdecec;
+  border: 1px solid #f5bcbc;
+  color: #a3282b;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #52627a;
+}
+
+.field__input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 42, 74, 0.18);
+  background: #f9fbfe;
+  font-size: 1rem;
+  color: #0f2a4a;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: #2f6fed;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.16);
+}
+
+.button--block {
+  width: 100%;
+  justify-content: center;
+}
+
+.button--ghost {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 42, 74, 0.16);
+  background: transparent;
+  color: #0f2a4a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button--ghost:hover {
+  background: rgba(15, 42, 74, 0.06);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============ Sprint 2 — usuário logado ============ */
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.user-area__photo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-area__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f2a4a;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============ Sprint 2 — lista de desafios e progresso ============ */
+
+.challenges-panel {
+  margin-bottom: 24px;
+}
+
+.progress-summary {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(47, 111, 237, 0.1);
+  color: #20489c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.challenges-status {
+  margin: 0 0 16px;
+  min-height: 1.2em;
+  color: #52627a;
+  font-size: 0.9rem;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.challenge-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 42, 74, 0.1);
+  background: #ffffff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.challenge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(15, 42, 74, 0.1);
+}
+
+.challenge-card--active {
+  border-color: #2f6fed;
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+}
+
+.challenge-card--completed {
+  background: linear-gradient(180deg, #f3fbf5 0%, #ffffff 70%);
+}
+
+.challenge-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f2a4a;
+}
+
+.challenge-card__meta {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7b8798;
+}
+
+.challenge-card__description {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #52627a;
+}
+
+.challenge-card__badge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.challenge-card__badge--done {
+  background: #e3f6e8;
+  color: #1d6b36;
+}
+
+.challenge-card__badge--pending {
+  background: #eef1f6;
+  color: #52627a;
+}
+
+.challenge-card__button {
+  margin-top: 8px;
+  justify-content: center;
+}
+
+/* ============ Sprint 2 — responsividade ============ */
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .topbar__tagline {
+    display: none;
+  }
+
+  .user-area {
+    margin-left: auto;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .panel__heading {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .progress-summary {
+    white-space: normal;
+  }
+}
