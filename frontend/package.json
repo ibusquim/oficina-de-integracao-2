@@ -1,6 +1,6 @@
 {
   "name": "movecode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,11 +9,17 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "e2e": "playwright test",
+    "e2e:fullstack": "playwright test --config=playwright.fullstack.config.js"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@vitest/coverage-v8": "5.0.4",
     "vite": "8.3.4",
     "vitest": "5.0.4"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
   }
 }

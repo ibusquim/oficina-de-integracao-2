@@ -1,0 +1,5 @@
+# Artefatos gerados pelo Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
