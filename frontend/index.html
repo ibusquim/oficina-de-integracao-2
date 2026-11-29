@@ -23,172 +23,273 @@
         <span class="topbar__tagline">
           Aprenda lógica programando
         </span>
+
+        <div id="user-area" class="user-area" hidden>
+          <img id="user-photo" class="user-area__photo" alt="" hidden />
+          <span id="user-name" class="user-area__name"></span>
+          <button id="sign-out-button" class="button button--ghost" type="button">
+            Sair
+          </button>
+        </div>
       </header>
 
       <main class="page-main">
-        <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">Sprint 1 · Protótipo educacional</p>
+        <!-- Tela de entrada -->
+        <section id="login-view" class="auth-gate" aria-labelledby="login-title">
+          <div class="auth-card">
+            <p class="eyebrow">MoveCode</p>
 
-          <h1 id="page-title">
-            Programe. Execute.
-            <span>Aprenda.</span>
-          </h1>
+            <h1 class="auth-card__title" id="login-title">
+              Entre para começar seus desafios
+            </h1>
 
-          <p class="intro__description">
-            Escreva instruções em Portugol e conduza o personagem
-            até o objetivo usando lógica de programação.
-          </p>
+            <p class="auth-card__description">
+              Use uma conta Google para salvar o progresso dos desafios.
+            </p>
+
+            <button
+              id="google-sign-in"
+              class="button button--primary button--block"
+              type="button">
+              Entrar com Google
+            </button>
+
+            <form id="dev-sign-in-form" class="auth-card__form" hidden>
+              <label class="field">
+                <span class="field__label">Nome</span>
+                <input
+                  id="dev-name"
+                  class="field__input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Aluno MoveCode" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">E-mail</span>
+                <input
+                  id="dev-email"
+                  class="field__input"
+                  type="email"
+                  autocomplete="off"
+                  placeholder="aluno@exemplo.com" />
+              </label>
+
+              <button
+                id="dev-submit"
+                class="button button--primary button--block"
+                type="submit">
+                Entrar em modo dev
+              </button>
+            </form>
+
+            <p id="dev-mode-hint" class="auth-card__hint" hidden>
+              Modo dev ativo: o login é simulado localmente.
+            </p>
+
+            <p
+              id="auth-error"
+              class="auth-card__error"
+              role="alert"
+              aria-live="assertive"
+              hidden>
+            </p>
+          </div>
         </section>
 
-        <div class="workspace">
-          <!-- Cenário do desafio -->
-          <section class="panel scenario-panel"
-            aria-labelledby="challenge-title">
+        <!-- Aplicação autenticada -->
+        <div id="app-root" hidden>
+          <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Sprint 2 · Desafios e progresso</p>
 
-            <div class="panel__heading">
-              <div>
-                <p class="section-kicker">SEU DESAFIO</p>
-                <h2 class="panel__title">Cenário</h2>
-              </div>
+            <h1 id="page-title">
+              Programe. Execute.
+              <span>Aprenda.</span>
+            </h1>
 
-              <span class="status-pill status-pill--ready"
-                id="status-pill">
-                Pronto
-              </span>
-            </div>
-
-            <div class="challenge-summary">
-              <div>
-                <h3 id="challenge-title">Carregando desafio...</h3>
-                <p id="challenge-description"></p>
-              </div>
-
-              <span class="dimension-badge" id="board-size"></span>
-            </div>
-
-            <div class="board-wrapper">
-              <div
-                id="game-board"
-                class="game-board"
-                role="grid"
-                aria-label="Cenário do desafio">
-              </div>
-            </div>
-
-            <div class="legend" aria-label="Legenda do cenário">
-              <span><i class="legend__player"></i> Personagem</span>
-              <span><i class="legend__obstacle"></i> Obstáculo</span>
-              <span><i class="legend__goal"></i> Objetivo</span>
-            </div>
-
-            <div
-              id="result-message"
-              class="message message--hidden"
-              role="status"
-              aria-live="polite"
-              hidden>
-            </div>
-
-            <div class="panel-footer">
-              <button
-                id="reset-button"
-                class="button button--secondary"
-                type="button">
-                Reiniciar cenário
-              </button>
-
-              <span class="panel-footer__note">
-                Execute novamente para tentar outra rota.
-              </span>
-            </div>
+            <p class="intro__description">
+              Escolha um desafio, escreva instruções em Portugol e conduza
+              o personagem até o objetivo.
+            </p>
           </section>
 
-          <!-- Editor Portugol -->
-          <section class="panel editor-panel"
-            aria-labelledby="editor-title">
+          <!-- Lista de desafios -->
+          <section class="panel challenges-panel"
+            aria-labelledby="challenges-title">
 
             <div class="panel__heading">
               <div>
-                <p class="section-kicker">PROGRAMAÇÃO</p>
-                <h2 class="panel__title" id="editor-title">
-                  Editor Portugol
+                <p class="section-kicker">DESAFIOS</p>
+                <h2 class="panel__title" id="challenges-title">
+                  Escolha um desafio
                 </h2>
               </div>
 
-              <span class="language-badge">Portugol</span>
-            </div>
-
-            <div class="command-reference">
-              <h3>Comandos disponíveis</h3>
-
-              <div id="command-list" class="command-list"></div>
-            </div>
-
-            <div class="editor-section">
-              <label for="code-editor" class="field-label">
-                Seu programa
-              </label>
-
-              <div class="editor-shell">
-                <div class="editor-toolbar">
-                  <span class="editor-toolbar__dot"></span>
-                  <span class="editor-toolbar__dot"></span>
-                  <span class="editor-toolbar__dot"></span>
-                  <span class="editor-toolbar__language">
-                    Portugol simplificado
-                  </span>
-                </div>
-
-                <textarea
-                  id="code-editor"
-                  class="code-editor"
-                  rows="13"
-                  spellcheck="false"
-                  autocomplete="off"
-                  autocapitalize="off"
-                  autocorrect="off"
-                  aria-describedby="editor-help"
-                  aria-label="Código do programa em Portugol">
-                </textarea>
-              </div>
-
-              <p id="editor-help" class="field-help">
-                Use inicio para começar e fim para encerrar o programa.
-                Escreva um comando por linha.
-              </p>
-            </div>
-
-            <div class="editor-actions">
-              <button
-                id="run-button"
-                class="button button--primary"
-                type="button">
-                Executar programa
-              </button>
-
-              <span class="keyboard-hint">
-                Dica: Ctrl + Enter para executar
+              <span id="progress-summary" class="progress-summary">
+                0 de 0 desafios concluídos
               </span>
             </div>
 
-            <div class="execution-panel">
-              <div class="execution-panel__heading">
-                <h3>Passos da execução</h3>
-                <span class="execution-panel__label">Registro local</span>
+            <p
+              id="challenges-status"
+              class="challenges-status"
+              role="status"
+              aria-live="polite">
+            </p>
+
+            <div id="challenge-list" class="challenge-grid"></div>
+          </section>
+
+          <div class="workspace">
+            <!-- Cenário do desafio -->
+            <section id="scenario-panel" class="panel scenario-panel"
+              aria-labelledby="challenge-title">
+
+              <div class="panel__heading">
+                <div>
+                  <p class="section-kicker">SEU DESAFIO</p>
+                  <h2 class="panel__title">Cenário</h2>
+                </div>
+
+                <span class="status-pill status-pill--ready"
+                  id="status-pill">
+                  Pronto
+                </span>
               </div>
 
-              <ol
-                id="execution-log"
-                class="execution-log"
-                aria-label="Registro dos comandos executados">
-              </ol>
-            </div>
-          </section>
-        </div>
+              <div class="challenge-summary">
+                <div>
+                  <h3 id="challenge-title">Selecione um desafio</h3>
+                  <p id="challenge-description"></p>
+                </div>
 
-        <footer class="page-footer">
-          <p>MoveCode · Aprendendo lógica de programação passo a passo.</p>
-        </footer>
+                <span class="dimension-badge" id="board-size"></span>
+              </div>
+
+              <div class="board-wrapper">
+                <div
+                  id="game-board"
+                  class="game-board"
+                  role="grid"
+                  aria-label="Cenário do desafio">
+                </div>
+              </div>
+
+              <div class="legend" aria-label="Legenda do cenário">
+                <span><i class="legend__player"></i> Personagem</span>
+                <span><i class="legend__obstacle"></i> Obstáculo</span>
+                <span><i class="legend__goal"></i> Objetivo</span>
+              </div>
+
+              <div
+                id="result-message"
+                class="message message--hidden"
+                role="status"
+                aria-live="polite"
+                hidden>
+              </div>
+
+              <div class="panel-footer">
+                <button
+                  id="reset-button"
+                  class="button button--secondary"
+                  type="button">
+                  Reiniciar cenário
+                </button>
+
+                <span class="panel-footer__note">
+                  Execute novamente para tentar outra rota.
+                </span>
+              </div>
+            </section>
+
+            <!-- Editor Portugol -->
+            <section class="panel editor-panel"
+              aria-labelledby="editor-title">
+
+              <div class="panel__heading">
+                <div>
+                  <p class="section-kicker">PROGRAMAÇÃO</p>
+                  <h2 class="panel__title" id="editor-title">
+                    Editor Portugol
+                  </h2>
+                </div>
+
+                <span class="language-badge">Portugol</span>
+              </div>
+
+              <div class="command-reference">
+                <h3>Comandos disponíveis</h3>
+
+                <div id="command-list" class="command-list"></div>
+              </div>
+
+              <div class="editor-section">
+                <label for="code-editor" class="field-label">
+                  Seu programa
+                </label>
+
+                <div class="editor-shell">
+                  <div class="editor-toolbar">
+                    <span class="editor-toolbar__dot"></span>
+                    <span class="editor-toolbar__dot"></span>
+                    <span class="editor-toolbar__dot"></span>
+                    <span class="editor-toolbar__language">
+                      Portugol simplificado
+                    </span>
+                  </div>
+
+                  <textarea
+                    id="code-editor"
+                    class="code-editor"
+                    rows="13"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    aria-describedby="editor-help"
+                    aria-label="Código do programa em Portugol">
+                  </textarea>
+                </div>
+
+                <p id="editor-help" class="field-help">
+                  Use inicio para começar e fim para encerrar o programa.
+                  Escreva um comando por linha.
+                </p>
+              </div>
+
+              <div class="editor-actions">
+                <button
+                  id="run-button"
+                  class="button button--primary"
+                  type="button">
+                  Executar programa
+                </button>
+
+                <span class="keyboard-hint">
+                  Dica: Ctrl + Enter para executar
+                </span>
+              </div>
+
+              <div class="execution-panel">
+                <div class="execution-panel__heading">
+                  <h3>Passos da execução</h3>
+                  <span class="execution-panel__label">Registro local</span>
+                </div>
+
+                <ol
+                  id="execution-log"
+                  class="execution-log"
+                  aria-label="Registro dos comandos executados">
+                </ol>
+              </div>
+            </section>
+          </div>
+
+          <footer class="page-footer">
+            <p>MoveCode · Aprendendo lógica de programação passo a passo.</p>
+          </footer>
+        </div>
       </main>
     </div>
 
