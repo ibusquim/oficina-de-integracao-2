@@ -137,7 +137,7 @@ test("troca de desafio carrega novo cenário", async ({ page }) => {
     .click();
 
   await expect(page.locator("#challenge-title")).toHaveText("Corredor estreito");
-  await expect(page.locator("#board-size")).toHaveText("5 × 7");
+  await expect(page.locator("#board-size")).toHaveText("9 × 7");
 });
 
 test("editor exibe números de linha e acompanha o conteúdo", async ({ page }) => {
