@@ -24,3 +24,14 @@ desktop.ini
 
 # Arquivos temporários
 *.log
+
+# Guias locais da Sprint 2 (não devem ser versionados)
+guia_igor_movecode_sprint2.md
+guia_rafael_movecode_sprint2.md
+
+# Credenciais do Firebase (service account)
+backend/secrets/
+
+# Artefatos dos testes End-to-End (Playwright)
+frontend/test-results/
+frontend/playwright-report/
