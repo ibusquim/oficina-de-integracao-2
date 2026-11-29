@@ -999,3 +999,17 @@ a:focus-visible {
     white-space: normal;
   }
 }
+
+/* ============ Sprint 2 — visibilidade de elementos com [hidden] ============ */
+
+[hidden] {
+  display: none !important;
+}
+
+.topbar {
+  justify-content: flex-start;
+}
+
+.topbar__tagline {
+  margin-left: 16px;
+}
