@@ -50,7 +50,8 @@ export function initializeController({ services, onCompleted = () => {} }) {
     editor: getElement("code-editor"),
     runButton: getElement("run-button"),
     resetButton: getElement("reset-button"),
-    executionLog: getElement("execution-log")
+    executionLog: getElement("execution-log"),
+    lineNumbers: getElement("line-numbers")
   };
 
   let currentChallenge = null;
@@ -77,6 +78,20 @@ export function initializeController({ services, onCompleted = () => {} }) {
 
   function clearExecutionLog() {
     elements.executionLog.replaceChildren();
+  }
+
+  function renderLineNumbers() {
+    const totalLines = Math.max(1, elements.editor.value.split("\n").length);
+    const numbers = Array.from(
+      { length: totalLines },
+      (_, index) => String(index + 1)
+    );
+
+    elements.lineNumbers.textContent = numbers.join("\n");
+  }
+
+  function syncLineNumbersScroll() {
+    elements.lineNumbers.scrollTop = elements.editor.scrollTop;
   }
 
   function addLogEntry(step) {
@@ -306,6 +321,8 @@ export function initializeController({ services, onCompleted = () => {} }) {
     elements.boardSize.textContent = `${challenge.width} × ${challenge.height}`;
     elements.editor.value = challenge.initialCode;
 
+    renderLineNumbers();
+    syncLineNumbersScroll();
     setBusy(false);
     renderCommands();
     drawBoard();
@@ -319,6 +336,9 @@ export function initializeController({ services, onCompleted = () => {} }) {
   });
 
   elements.resetButton.addEventListener("click", resetScenario);
+
+  elements.editor.addEventListener("input", renderLineNumbers);
+  elements.editor.addEventListener("scroll", syncLineNumbersScroll);
 
   elements.editor.addEventListener("keydown", (event) => {
     if (
@@ -337,8 +357,11 @@ export function initializeController({ services, onCompleted = () => {} }) {
       const end = elements.editor.selectionEnd;
 
       elements.editor.setRangeText("    ", start, end, "end");
+      renderLineNumbers();
     }
   });
+
+  renderLineNumbers();
 
   return { loadChallenge, resetScenario };
 }
