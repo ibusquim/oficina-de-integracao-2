@@ -15,12 +15,18 @@ async function signIn(page) {
 
   await expect(page.locator("#login-view")).toBeVisible();
   await expect(page.locator("#dev-sign-in-form")).toBeVisible();
+  await expect(page.locator("#google-sign-in")).toBeHidden();
+  await expect(page.locator("#user-area")).toBeHidden();
+  await expect(page.locator("#app-root")).toBeHidden();
 
   await page.locator("#dev-name").fill(DEV_NAME);
   await page.locator("#dev-email").fill(DEV_EMAIL);
   await page.locator("#dev-submit").click();
 
   await expect(page.locator("#app-root")).toBeVisible();
+  await expect(page.locator("#login-view")).toBeHidden();
+  await expect(page.locator("#user-area")).toBeVisible();
+  await expect(page.locator("#dev-sign-in-form")).not.toHaveAttribute("hidden");
   await expect(page.locator("#challenge-list .challenge-card")).toHaveCount(3);
 }
 
@@ -141,6 +147,9 @@ test("sair retorna à tela de login", async ({ page }) => {
 
   await expect(page.locator("#login-view")).toBeVisible();
   await expect(page.locator("#app-root")).toBeHidden();
+  await expect(page.locator("#user-area")).toBeHidden();
+  await expect(page.locator("#dev-sign-in-form")).toBeVisible();
+  await expect(page.locator("#google-sign-in")).toBeHidden();
 });
 
 test("layout estreito não cria rolagem horizontal", async ({ page }) => {
