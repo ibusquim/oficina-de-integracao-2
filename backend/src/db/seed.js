@@ -61,19 +61,25 @@ export const SEED_CHALLENGES = [
     id: "corredor-01",
     title: "Corredor estreito",
     description:
-      "Suba pelo corredor livre da esquerda e avance até a bandeira no topo.",
+      "Atravesse o labirinto: existe apenas uma passagem até a bandeira e " +
+      "todos os outros caminhos terminam em becos sem saída.",
     difficulty: "dificil",
-    width: 5,
+    width: 9,
     height: 7,
     start: { x: 0, y: 6 },
-    goal: { x: 4, y: 0 },
+    goal: { x: 8, y: 0 },
     obstacles: [
-      { x: 1, y: 1 },
-      { x: 2, y: 3 },
-      { x: 3, y: 5 }
+      { x: 1, y: 0 },
+      { x: 1, y: 1 }, { x: 3, y: 1 }, { x: 5, y: 1 }, { x: 6, y: 1 }, { x: 7, y: 1 },
+      { x: 1, y: 2 }, { x: 3, y: 2 }, { x: 5, y: 2 },
+      { x: 1, y: 3 }, { x: 3, y: 3 }, { x: 5, y: 3 }, { x: 6, y: 3 }, { x: 7, y: 3 },
+      { x: 1, y: 4 }, { x: 3, y: 4 }, { x: 7, y: 4 },
+      { x: 1, y: 5 }, { x: 2, y: 5 }, { x: 3, y: 5 }, { x: 4, y: 5 },
+      { x: 5, y: 5 }, { x: 7, y: 5 },
+      { x: 7, y: 6 }
     ],
     commands: DEFAULT_COMMANDS,
-    initialCode: ["inicio", "    frente()", "    direita()", "fim"].join("\n")
+    initialCode: ["inicio", "    frente()", "fim"].join("\n")
   }
 ];
 
